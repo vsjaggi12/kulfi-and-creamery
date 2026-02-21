@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kulfi & Creamery — Ice Cream, Delivered to You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2d1b0e;
+      background: #fffaf5;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== FUN BACKGROUND SPRINKLES ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(circle 3px, #c9a0b8 100%, transparent 100%),
+        radial-gradient(circle 2px, #d4c07a 100%, transparent 100%),
+        radial-gradient(circle 3px, #a8c490 100%, transparent 100%),
+        radial-gradient(circle 2px, #c9a0b8 100%, transparent 100%),
+        radial-gradient(circle 2px, #d4c07a 100%, transparent 100%),
+        radial-gradient(circle 3px, #a8c490 100%, transparent 100%),
+        radial-gradient(circle 2px, #e0c8a0 100%, transparent 100%);
+      background-position:
+        5% 15%, 15% 45%, 25% 80%, 45% 20%, 65% 70%, 80% 35%, 92% 60%;
+      background-repeat: no-repeat;
+      background-size: 6px 6px, 4px 4px, 6px 6px, 4px 4px, 4px 4px, 6px 6px, 4px 4px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 250, 245, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8b3a5e;
+      text-decoration: none;
+    }
+    .logo span { color: #b8973a; }
+    .logo-creamery { color: #6b7f45; }
+    .nav-cta {
+      background: #8b3a5e;
+      color: #fff;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta:hover { background: #742e4e; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(139,58,94,0.35); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 20%, rgba(139,58,94,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 70% 30%, rgba(184,151,58,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 80% 60%, rgba(107,127,69,0.05) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f5e6d0, #efe0c8);
+      color: #8b3a5e;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+      animation: fadeInDown 0.8s ease;
+    }
+    .hero-badge::before { content: '🍦'; font-size: 1rem; }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+    .hero h1 .line1 { display: block; color: #2d1b0e; }
+    .hero h1 .line2 {
+      display: block;
+      background: linear-gradient(135deg, #8b3a5e, #b8697a, #b8973a, #6b7f45);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      max-width: 560px;
+      color: #6b5744;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease 0.25s both;
+    }
+
+    /* ===== EMAIL FORM ===== */
+    .email-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 60px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(139, 58, 94, 0.12), 0 2px 8px rgba(0,0,0,0.05);
+      animation: fadeInUp 0.8s ease 0.4s both;
+      background: #fff;
+    }
+    .email-form input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: none;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+      outline: none;
+      color: #2d1b0e;
+    }
+    .email-form input::placeholder { color: #b0977e; }
+    .email-form button {
+      background: linear-gradient(135deg, #8b3a5e, #a84e72);
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .email-form button:hover { background: linear-gradient(135deg, #742e4e, #8b3a5e); }
+
+    .form-note {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #9c8470;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+
+    /* ===== SUCCESS STATE ===== */
+    .success-message {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: scaleIn 0.5s ease;
+    }
+    .success-message .check {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b3a5e, #a84e72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .success-message h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: #6b7f45;
+    }
+    .success-message p { color: #6b5744; font-size: 0.95rem; }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      color: #b0977e;
+      font-size: 0.75rem;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 20px; height: 20px; stroke: #b0977e; fill: none; }
+
+    /* ===== HOW IT WORKS ===== */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: #2d1b0e;
+      margin-bottom: 0.5rem;
+    }
+    .section-header p {
+      color: #6b5744;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .step {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    .step-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1.2rem;
+    }
+    .step:nth-child(1) .step-icon { background: linear-gradient(135deg, #f5e0ec, #f0d0e2); }
+    .step:nth-child(2) .step-icon { background: linear-gradient(135deg, #f5ecd0, #efe0b8); }
+    .step:nth-child(3) .step-icon { background: linear-gradient(135deg, #e0ecd4, #d4e2c4); }
+    .step h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2d1b0e;
+    }
+    .step p { color: #6b5744; font-size: 0.95rem; }
+
+    /* ===== CART SHOWCASE ===== */
+    .cart-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, #fffaf5 0%, #f5efe8 100%);
+    }
+    .cart-container {
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cart-container img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+    .cart-container img:hover { transform: scale(1.02); }
+    .cart-caption {
+      margin-top: 1.5rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #6b5744;
+    }
+
+    /* ===== FLAVOR PREVIEW ===== */
+    .flavors-section { background: #fff; }
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .flavor-card {
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .flavor-card:hover { transform: scale(1.04); }
+    .flavor-card .emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+    .flavor-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .flavor-card p { font-size: 0.85rem; opacity: 0.7; }
+    .flavor-card:nth-child(1) { background: linear-gradient(135deg, #f5e0ec, #faeaf2); color: #8b3a5e; }
+    .flavor-card:nth-child(2) { background: linear-gradient(135deg, #f5ecd0, #faf3e0); color: #8b6a20; }
+    .flavor-card:nth-child(3) { background: linear-gradient(135deg, #f0e8d8, #f5efe4); color: #7a5a30; }
+    .flavor-card:nth-child(4) { background: linear-gradient(135deg, #e0ecd4, #eaf5e0); color: #5a7030; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, #8b3a5e, #a84e72, #b8973a, #6b7f45);
+      color: #fff;
+    }
+    .cta-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .cta-banner p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-banner .email-form {
+      margin: 0 auto 0.8rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .cta-banner .email-form button {
+      background: linear-gradient(135deg, #2d1b0e, #44290f);
+    }
+    .cta-banner .email-form button:hover {
+      background: linear-gradient(135deg, #1a1005, #2d1b0e);
+    }
+    .cta-banner .form-note { color: rgba(255,255,255,0.7); }
+    .cta-scroll-btn {
+      display: inline-block;
+      background: #fff;
+      color: #8b3a5e;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .cta-scroll-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: #2d1b0e;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+    footer .logo { color: #e8d0dc; font-size: 1.2rem; margin-bottom: 0.5rem; display: inline-block; }
+    footer .logo span { color: #d4c07a; }
+    footer .logo .logo-creamery { color: #a8c490; }
+    footer p { margin-top: 0.3rem; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      nav { padding: 0.8rem 1.2rem; }
+      .logo { font-size: 1.2rem; }
+      .hero { padding: 7rem 1.2rem 4rem; }
+      .email-form {
+        flex-direction: column;
+        border-radius: 16px;
+      }
+      .email-form input { padding: 1rem; text-align: center; }
+      .email-form button { border-radius: 0 0 16px 16px; padding: 1rem; }
+      .section { padding: 4rem 1.2rem; }
+      .cart-section { padding: 3rem 1.2rem; }
+      .cart-container img { border-radius: 16px; }
+      .cta-banner .email-form { flex-direction: column; border-radius: 16px; }
+      .cta-banner .email-form button { border-radius: 0 0 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Kulfi <span>&</span> <span class="logo-creamery">Creamery</span></a>
+    <a href="#signup" class="nav-cta">Get Early Access</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="signup">
+    <div class="hero-badge">From the people who bring you Cold Stone</div>
+    <h1>
+      <span class="line1">What's Better Than</span>
+      <span class="line1">Getting Ice Cream?</span>
+      <span class="line2">Having It Come to You.</span>
+    </h1>
+    <p class="hero-sub">
+      Kulfi & Creamery is a mobile ice cream cart bringing premium, 
+      hand-crafted scoops to your next event.
+    </p>
+
+    <!-- Email form -->
+    <form class="email-form" id="heroForm">
+      <input type="email" placeholder="Enter your email" required aria-label="Email address" />
+      <button type="submit">I Want Scoops</button>
+    </form>
+    <p class="form-note">Be first in line. No spam, just sprinkles.</p>
+
+    <!-- Success (hidden by default) -->
+    <div class="success-message" id="heroSuccess">
+      <div class="check">&#10003;</div>
+      <h3>You're on the list!</h3>
+      <p>We'll let you know when the cart is rolling your way.</p>
+    </div>
+
+    <div class="scroll-hint">
+      <span>See how it works</span>
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Three steps to the sweetest event your guests have ever been to.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📅</div>
+        <h3>Book Your Event</h3>
+        <p>Weddings, baby showers, birthdays, corporate events — we come to you.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🍨</div>
+        <h3>We Set Up</h3>
+        <p>Our cart arrives styled and stocked with hand-crafted, premium flavors.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🎉</div>
+        <h3>Guests Love It</h3>
+        <p>A sweet experience your guests won't stop talking about.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART SHOWCASE -->
+  <section class="cart-section">
+    <div class="cart-container">
+      <img src="images/cart.png" alt="Kulfi & Creamery mobile ice cream cart at an outdoor event" />
+      <p class="cart-caption">Bringing the creamery to you — one event at a time.</p>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section class="section flavors-section">
+    <div class="section-header">
+      <h2>Sneak Peek at the Menu</h2>
+      <p>A taste of what's coming to your next celebration.</p>
+    </div>
+    <div class="flavors-grid">
+      <div class="flavor-card">
+        <span class="emoji">🌹</span>
+        <h3>Falooda</h3>
+        <p>Rose, vermicelli & pistachio bliss</p>
+      </div>
+      <div class="flavor-card">
+        <span class="emoji">🍯</span>
+        <h3>Gulab Jamun</h3>
+        <p>Syrup-soaked, warm & indulgent</p>
+      </div>
+      <div class="flavor-card">
+        <span class="emoji">🍮</span>
+        <h3>Churro Horchata</h3>
+        <p>Cinnamon-spiced, creamy perfection</p>
+      </div>
+      <div class="flavor-card">
+        <span class="emoji">🥭</span>
+        <h3>Mango Tajín</h3>
+        <p>Sweet heat with a lime kick</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="cta-banner" id="cta">
+    <h2>Make Your Next Event Unforgettable.</h2>
+    <p>Get on the list and be the first to book Kulfi & Creamery for your celebration.</p>
+    <a href="#signup" class="cta-scroll-btn">Sign Up Above</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">Kulfi <span>&</span> <span class="logo-creamery">Creamery</span></a>
+    <p>&copy; 2026 Kulfi & Creamery. All rights reserved.</p>
+    <p style="margin-top:0.5rem; font-size: 0.75rem; opacity: 0.4;">A Cold Stone family venture.</p>
+  </footer>
+
+  <script>
+    // Handle email form submissions
+    function handleForm(formId, successId) {
+      const form = document.getElementById(formId);
+      const success = document.getElementById(successId);
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = form.querySelector('input[type="email"]').value;
+
+        // In production, this would POST to your email service
+        console.log('Email captured:', email);
+
+        // Show success state
+        form.style.display = 'none';
+        form.nextElementSibling.style.display = 'none'; // hide note
+        success.style.display = 'flex';
+      });
+    }
+
+    handleForm('heroForm', 'heroSuccess');
+
+    // Smooth scroll for nav CTA
+    document.querySelector('.nav-cta').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.step, .flavor-card, .cart-container').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
